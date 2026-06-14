@@ -27,6 +27,17 @@
   </div>
 
   <div>
+  <%= form.label :editor_ids, "Editors" %>
+
+  <%= form.collection_select :editor_ids,
+        User.all,
+        :id,
+        :name,
+        {},
+        { multiple: true } %>
+</div>
+
+  <div>
     <%= form.submit %>
   </div>
 <% end %>

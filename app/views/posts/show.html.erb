@@ -7,4 +7,11 @@
   <%= link_to "Back to posts", posts_path %>
 
   <%= button_to "Destroy this post", @post, method: :delete %>
+
+  <h2>Editors:</h2>
+  <ul>
+    <% @post.editors.each do |editor| %>
+      <li><%= editor.name %></li>
+    <% end %>
+  </ul>
 </div>
