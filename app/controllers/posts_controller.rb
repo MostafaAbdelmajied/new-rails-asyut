@@ -65,6 +65,6 @@ class PostsController < ApplicationController
 
     # Only allow a list of trusted parameters through.
     def post_params
-      params.expect(post: [ :title, :body, :user_id ])
+      params.expect(post: [ :title, :body, :creator_id ])
     end
 end
