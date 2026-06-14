@@ -1,9 +1,54 @@
-# This file should ensure the existence of records required to run the application in every environment (production,
-# development, test). The code here should be idempotent so that it can be executed at any point in every environment.
-# The data can then be loaded with the bin/rails db:seed command (or created alongside the database with db:setup).
-#
-# Example:
-#
-#   ["Action", "Comedy", "Drama", "Horror"].each do |genre_name|
-#     MovieGenre.find_or_create_by!(name: genre_name)
-#   end
+# Clear existing data
+PostEditor.destroy_all
+Post.destroy_all
+User.destroy_all
+
+# Users
+ahmed = User.create!(
+  name: "Ahmed",
+  email: "ahmed@example.com"
+)
+
+ali = User.create!(
+  name: "Ali",
+  email: "ali@example.com"
+)
+
+mostafa = User.create!(
+  name: "Mostafa",
+  email: "mostafa@example.com"
+)
+
+# Posts
+post1 = Post.create!(
+  title: "Rails Associations",
+  body: "Learning Active Record associations",
+  creator: ahmed
+)
+
+post2 = Post.create!(
+  title: "Ruby Basics",
+  body: "Variables, methods, and classes",
+  creator: ali
+)
+
+# Editors
+PostEditor.create!(
+  post: post1,
+  editor: ali
+)
+
+PostEditor.create!(
+  post: post1,
+  editor: mostafa
+)
+
+PostEditor.create!(
+  post: post2,
+  editor: ahmed
+)
+
+puts "Seed data created successfully!"
+puts "Users: #{User.count}"
+puts "Posts: #{Post.count}"
+puts "Post Editors: #{PostEditor.count}"
